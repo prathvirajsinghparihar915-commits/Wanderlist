@@ -40,11 +40,11 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
+app.use("/css", express.static(path.join(__dirname, "public/css")));
+
 app.get("/test-css", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "css", "style.css"));
 });
-
-app.use("/css", express.static(path.join(__dirname, "public/css")));
 
 app.use((req, res, next) => {
   console.log(req.url);
